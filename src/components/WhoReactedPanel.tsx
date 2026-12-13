@@ -78,6 +78,7 @@ export function WhoReactedPanel({ open, onClose, store, cardTitle }: Props) {
               type="button"
               onClick={() => setFilter(t.key)}
               aria-pressed={active}
+              aria-label={def ? `Filter by ${def.label}` : 'Show every reaction'}
               className="relative flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12.5px]"
               style={{ color: active ? 'var(--ink)' : 'var(--muted)' }}
             >

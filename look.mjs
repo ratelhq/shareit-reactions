@@ -1,0 +1,38 @@
+import puppeteer from 'puppeteer-core'
+const URL = 'http://localhost:8902/shareit-reactions/'
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--force-device-scale-factor=1', '--hide-scrollbars'] })
+const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+async function open(w, h, mobile, seed = '') {
+  const p = await b.newPage()
+  await p.setViewport({ width: w, height: h, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: mobile ? 2 : 1 })
+  p.on('pageerror', (e) => console.log('PAGEERROR', e.message))
+  p.on('console', (m) => { if (m.type() === 'error') console.log('CONSOLE', m.text()) })
+  await p.goto(URL + seed, { waitUntil: 'networkidle0' })
+  await wait(600)
+  return p
+}
+const d = await open(1440, 900, false)
+await d.screenshot({ path: 'shots/l-idle-d.png' })
+await (await d.$('[aria-label="Add a reaction"]')).click()
+await wait(700)
+await d.screenshot({ path: 'shots/l-dock-d.png' })
+await d.hover('[aria-label="React with Boost"]')
+await wait(450)
+await d.screenshot({ path: 'shots/l-hover-d.png' })
+await (await d.$('[aria-label="React with Boost"]')).click()
+await wait(900)
+await d.screenshot({ path: 'shots/l-picked-d.png' })
+await (await d.$('[aria-label^="See the"]')).click()
+await wait(800)
+await d.screenshot({ path: 'shots/l-panel-d.png' })
+
+const m = await open(390, 844, true)
+await m.screenshot({ path: 'shots/l-idle-m.png' })
+await (await m.$('[aria-label="Add a reaction"]')).click()
+await wait(700)
+await m.screenshot({ path: 'shots/l-dock-m.png' })
+await (await m.$('[aria-label^="See the"]')).click()
+await wait(800)
+await m.screenshot({ path: 'shots/l-panel-m.png' })
+await b.close()
+console.log('done')

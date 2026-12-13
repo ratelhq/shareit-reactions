@@ -147,9 +147,41 @@ function card(dir, mode) {
   return el;
 }
 
+function compare() {
+  const box = document.createElement('section');
+  box.className = 'compare-wrap';
+  box.innerHTML = '<h2 class="compare-h">All four, one line each</h2><p class="compare-sub">The same seven marks at 26px, every direction in the same row order, so the sets can be judged against each other before scrolling.</p>';
+  const grid = document.createElement('div');
+  grid.className = 'compare';
+  const corner = document.createElement('div');
+  corner.className = 'cell corner';
+  grid.appendChild(corner);
+  REACTIONS.forEach((r) => {
+    const h = document.createElement('div');
+    h.className = 'cell rh';
+    h.textContent = r.label;
+    grid.appendChild(h);
+  });
+  DIRECTIONS.forEach((dir, i) => {
+    const n = document.createElement('div');
+    n.className = 'cell dir-name';
+    n.innerHTML = '<span class="idx">' + String(i + 1).padStart(2, '0') + '</span>' + dir.name + (dir.pick ? '<span class="tag pick">my pick</span>' : '');
+    grid.appendChild(n);
+    REACTIONS.forEach((r) => {
+      const c = document.createElement('div');
+      c.className = 'cell';
+      c.appendChild(markSvg(dir, r.key));
+      grid.appendChild(c);
+    });
+  });
+  box.appendChild(grid);
+  return box;
+}
+
 function render() {
   const out = document.getElementById('out');
   out.innerHTML = '';
+  out.appendChild(compare());
   DIRECTIONS.forEach((dir, i) => {
     const sec = document.createElement('section');
     sec.className = 'dir';
